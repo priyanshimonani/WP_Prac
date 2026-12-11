@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+
+    <h2>Registration Form</h2>
+
+    <form onsubmit="return validate()">
+
+        Name:
+        <input type="text" id="name"><br><br>
+
+        Email:
+        <input type="text" id="email"><br><br>
+
+        Password:
+        <input type="password" id="password"><br><br>
+
+        Confirm Password:
+        <input type="password" id="confirm"><br><br>
+
+        Mobile:
+        <input type="text" id="mobile"><br><br>
+
+        Gender:
+        <input type="radio" name="gender" value="Male">Male
+        <input type="radio" name="gender" value="Female">Female
+        <br><br>
+
+        Hobbies:
+        <input type="checkbox" name="hobby">Music
+        <input type="checkbox" name="hobby">Sports
+        <br><br>
+
+        Course:
+        <select id="course">
+            <option value="">Select</option>
+            <option>Computer</option>
+            <option>IT</option>
+        </select>
+        <br><br>
+
+        <input type="submit" value="Register">
+
+    </form>
+
+    <script>
+        function validate() {
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+            let confirm = document.getElementById("confirm").value;
+            let mobile = document.getElementById("mobile").value;
+            let course = document.getElementById("course").value;
+
+            if (name == "") {
+                alert("Enter name");
+                return false;
+            }
+
+            if (!/^[A-Za-z ]+$/.test(name)) {
+                alert("Name should contain alphabets only");
+                return false;
+            }
+
+            if (!email.includes("@") || !email.includes(".")) {
+                alert("Enter valid email");
+                return false;
+            }
+
+            if (password.length < 8) {
+                alert("Password must contain 8 characters");
+                return false;
+            }
+
+            if (password != confirm) {
+                alert("Passwords do not match");
+                return false;
+            }
+
+            if (!/^[0-9]{10}$/.test(mobile)) {
+                alert("Enter valid 10 digit mobile number");
+                return false;
+            }
+
+            if (!document.querySelector('input[name="gender"]:checked')) {
+                alert("Select gender");
+                return false;
+            }
+
+            if (document.querySelectorAll('input[name="hobby"]:checked').length == 0) {
+                alert("Select at least one hobby");
+                return false;
+            }
+
+            if (course == "") {
+                alert("Select course");
+                return false;
+            }
+
+            alert("Registration Successful");
+            return true;
+
+        }
+    </script>
+
+</body>
+
+</html>
